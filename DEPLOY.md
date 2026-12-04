@@ -120,11 +120,10 @@ git push origin main
 ## 5. Activate FormSubmit (required — nothing is delivered until this is done)
 
 How delivery works: each form sends the enquiry from the visitor's browser to FormSubmit's AJAX endpoint
-`https://formsubmit.co/ajax/aravind@unnate.com`, and FormSubmit's documented `_cc` field copies it to
-`saran@unnate.com`. Both addresses come from `emails` in `assets/js/config.js`; the first receives, the
-second is copied in. Visitors stay on the page.
+`https://formsubmit.co/ajax/aravind@unnate.com`. The address comes from `emails` in `assets/js/config.js`.
+Visitors stay on the page. (Historical: the site now uses one-click email buttons, not forms.)
 
-**Neither address has been activated yet.** FormSubmit only delivers to an address after its owner confirms it.
+**The address has not been activated yet.** FormSubmit only delivers to an address after its owner confirms it.
 
 1. Once the site is live, open **https://unnate.com/** (the real domain, not localhost or a preview address)
    and send one enquiry from the homepage form, using your own name and email.
@@ -132,14 +131,12 @@ second is copied in. Visitors stay on the page.
    needs activation, and the site never claims success unless FormSubmit accepted the enquiry.
 3. In **aravind@unnate.com**, open the email from FormSubmit (subject similar to “Action Required: Activate
    FormSubmit on …”). Check spam or junk, and the Promotions tab in Gmail. Click **Activate Form**.
-4. Check **saran@unnate.com** too. If FormSubmit sent it a confirmation email, click its link. Without it,
-   copies may not arrive there.
-5. If no activation email arrives within 15 minutes, send another enquiry from the site and check again.
+4. If no activation email arrives within 15 minutes, send another enquiry from the site and check again.
 
 Activation is a one-time step per address. If you ever change the addresses in `config.js`, the new first
 address must be activated the same way.
 
-## 6. Test the three forms and confirm both inboxes
+## 6. Test the three forms
 
 Do each test from the live site, after activation, with a different name so you can tell them apart:
 
@@ -152,12 +149,12 @@ Do each test from the live site, after activation, with a different name so you 
 For every test, check:
 
 1. The page shows its thank-you message without reloading.
-2. The email arrives in **aravind@unnate.com** and **saran@unnate.com** (one To, one CC).
+2. The email arrives in **aravind@unnate.com**.
 3. The subject matches the table, the email lists the answers and ticked options, and its last row is the page.
 4. Pressing **Reply** addresses the reply to the visitor's email, not to FormSubmit.
 5. Leaving a required field empty shows a message under that field and sends nothing.
 
-Delivery is confirmed only when all three tests reach both inboxes.
+Delivery is confirmed only when all three tests arrive.
 
 7. Optional: FormSubmit's activation email (or a later one) includes a random string that can stand in for
    `aravind@unnate.com` in the form address. Paste it into `formsubmitAlias` in `assets/js/config.js`, push,
@@ -168,10 +165,9 @@ Delivery is confirmed only when all three tests reach both inboxes.
 | Symptom | Likely cause and what to do |
 |---|---|
 | Every form says “Your enquiry wasn’t sent. The server didn’t accept it…” | Not activated yet (section 5). In the browser, open Developer Tools → Console: the site logs FormSubmit's own message, e.g. “This form needs Activation…”. |
-| “We couldn’t reach the server” | The visitor's network, an ad or privacy blocker, or a company firewall blocked `formsubmit.co`. Try another browser or network. The message offers both email addresses so the visitor can still write directly. |
+| “We couldn’t reach the server” | The visitor's network, an ad or privacy blocker, or a company firewall blocked `formsubmit.co`. Try another browser or network. The message offers the email address so the visitor can still write directly. |
 | No activation email | Check spam and junk; send another enquiry from https://unnate.com/; make sure `emails` in `config.js` is spelled exactly right. |
-| Thank-you message shown, but nothing in either inbox | Look in spam and junk and mark FormSubmit as “not spam”. Wait a few minutes; FormSubmit can be slow. If it persists, send a test with a plain message (no links). |
-| aravind@ receives it, saran@ does not | Look for a FormSubmit confirmation email in saran@ (section 5, step 4) and in its spam folder. Check the second address in `config.js`. |
+| Thank-you message shown, but nothing in the inbox | Look in spam and junk and mark FormSubmit as “not spam”. Wait a few minutes; FormSubmit can be slow. If it persists, send a test with a plain message (no links). |
 | Some genuine enquiries never arrive | FormSubmit silently drops submissions containing a phrase from the site's blacklist (`BLACKLIST` in `assets/js/site.js`: viagra, cialis, casino, porn, escort, payday loan, backlinks, guest post) or with the hidden honeypot field filled in. Edit the list if a genuine word is caught. |
 | Spam arrives | Add phrases to `BLACKLIST`, and use the random-string alias (section 6, step 7). |
 | Works on unnate.com but not on localhost or a preview address | Expected; test delivery on the live domain. |
