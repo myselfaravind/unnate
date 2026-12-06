@@ -47,7 +47,7 @@ def mailto(key):
     return f"mailto:{ENQUIRY_EMAIL}?subject={q(subject)}&amp;body={q(body.replace(chr(10), chr(13) + chr(10)))}"
 
 NAV = [("/websites/", "Websites"), ("/software/", "Software"), ("/work/", "Demos"),
-       ("/process/", "How we work"), ("/pricing/", "Pricing"), ("/about/", "About")]
+       ("/process/", "How I work"), ("/pricing/", "Pricing"), ("/about/", "About")]
 
 def head(m):
     title = m["title"]; desc = m["description"]; path = m["path"]
@@ -120,7 +120,7 @@ FOOTER = """<footer class="foot">
       </nav>
       <nav aria-label="UNNATE">
         <h2>UNNATE</h2>
-        <ul><li><a href="/process/">How we work</a></li><li><a href="/about/">About</a></li><li><a href="/start/">Contact</a></li><li><a href="/qa/">Test report</a></li></ul>
+        <ul><li><a href="/process/">How I work</a></li><li><a href="/about/">About</a></li><li><a href="/start/">Contact</a></li><li><a href="/qa/">Test report</a></li></ul>
       </nav>
       <div>
         <h2>Contact</h2>
